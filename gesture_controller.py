@@ -6,6 +6,7 @@ import pygetwindow as gw
 from comtypes import CLSCTX_ALL
 from ctypes import cast, POINTER
 from pycaw.pycaw import AudioUtilities, IAudioEndpointVolume
+import os
 import sys
 import subprocess
 
@@ -108,8 +109,9 @@ def exit_program():
     退出程序，启动 GUI.py 文件
     '''
     print("Exiting the program.")
+    gui_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "GUI.py")
     try:
-        subprocess.run(["python", "GUI.py"])
+        subprocess.run([sys.executable, gui_path])
     except Exception as e:
         print(f"Error while starting GUI.py: {e}")
     sys.exit()

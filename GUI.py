@@ -2,11 +2,13 @@ import tkinter as tk
 from tkinter import messagebox
 import os
 import subprocess
+import sys
 
 
 def start_program():
+    script_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "gesture_controller.py")
     try:
-        subprocess.run(["python", "005注释版.py"])
+        subprocess.run([sys.executable, script_path])
     except Exception as e:
         messagebox.showerror("错误", f"启动程序时发生错误：{e}")
 
